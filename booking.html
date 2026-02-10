@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking | Aether Voyages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Grotesk:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --deep-space-black: #0a0a0f;
+            --nebula-purple: #6b2ff5;
+            --neon-blue: #00d4ff;
+            --stellar-cyan: #00fff7;
+            --cosmic-violet: #9d4edd;
+            --starlight-white: #f0f4ff;
+            --moon-silver: #c0c5d4;
+            --mars-red: #ff3864;
+            --asteroid-gray: #2a2d3a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--deep-space-black);
+            color: var(--starlight-white);
+            overflow-x: hidden;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(107, 47, 245, 0.2), transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.15), transparent 50%);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--moon-silver);
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-blue);
+        }
+
+        /* Main Booking Container */
+        .booking-container {
+            max-width: 800px;
+            margin: 120px auto 60px;
+            padding: 0 20px;
+        }
+
+        .booking-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .booking-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+        }
+
+        .booking-subtitle {
+            color: var(--moon-silver);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        /* Destination Info Card */
+        .destination-info {
+            background: rgba(42, 45, 58, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+
+        .destination-info h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--moon-silver);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .info-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--stellar-cyan);
+        }
+
+        /* Payment Form */
+        .payment-form {
+            background: rgba(42, 45, 58, 0.6);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            padding: 40px;
+        }
+
+        .form-title {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--moon-silver);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 8px;
+            color: var(--starlight-white);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, var(--nebula-purple), var(--cosmic-violet));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(157, 78, 221, 0.5);
+        }
+
+        /* Abort Mission Button */
+        .abort-button {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: var(--mars-red);
+            border: 2px solid var(--mars-red);
+            border-radius: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .abort-button:hover {
+            background: var(--mars-red);
+            color: white;
+            box-shadow: 0 5px 20px rgba(255, 56, 100, 0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 10, 15, 0.95);
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 60px;
+        }
+
+        footer p {
+            color: var(--moon-silver);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .booking-title {
+                font-size: 2rem;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">Aether Voyages</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#destinations">Destinations</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Booking Container -->
+    <div class="booking-container">
+        <div class="booking-header">
+            <h1 class="booking-title">Mission Booking</h1>
+            <p class="booking-subtitle">Prepare for Your Journey</p>
+        </div>
+
+        <!-- Destination Information -->
+        <div class="destination-info">
+            <h2 id="selected-destination">Loading Destination...</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Duration</div>
+                    <div class="info-value" id="info-duration">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Temperature</div>
+                    <div class="info-value" id="info-temperature">-</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Price</div>
+                    <div class="info-value" id="info-price">-</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Form -->
+        <form class="payment-form">
+            <h3 class="form-title">Payment Information</h3>
+
+            <div class="form-group">
+                <label class="form-label" for="card-holder">Card Holder Name</label>
+                <input type="text" id="card-holder" class="form-input" placeholder="John Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="card-number">Card Number</label>
+                <input type="text" id="card-number" class="form-input" placeholder="1234 5678 9012 3456" maxlength="19" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="expiry-date">Expiry Date</label>
+                    <input type="text" id="expiry-date" class="form-input" placeholder="MM/YY" maxlength="5" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="cvv">CVV</label>
+                    <input type="text" id="cvv" class="form-input" placeholder="123" maxlength="3" required>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">Complete Purchase</button>
+            <button type="button" id="abort-button" class="abort-button">⚠️ Abort Mission</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Aether Voyages. All rights reserved. | Journey Beyond the Stars</p>
+    </footer>
+
+    <!-- Mission Control JavaScript -->
+    <script src="mission-control.js"></script>
+    
+    <!-- Booking Page Specific Script -->
+    <script>
+        // Populate destination information from URL parameters
+        window.addEventListener('DOMContentLoaded', function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const destination = urlParams.get('destination');
+
+            if (destination) {
+                // Update destination display
+                document.getElementById('selected-destination').textContent = destination.toUpperCase();
+
+                // Get destination data from Mission Control
+                const destinations = {
+                    Mars: { temperature: -60, duration: "7 months", price: "$2.5M" },
+                    Europa: { temperature: -160, duration: "1 year", price: "$5.8M" },
+                    Titan: { temperature: -179, duration: "2 years", price: "$8.2M" }
+                };
+
+                if (destinations[destination]) {
+                    const info = destinations[destination];
+                    document.getElementById('info-duration').textContent = info.duration;
+                    document.getElementById('info-temperature').textContent = info.temperature + '°C';
+                    document.getElementById('info-price').textContent = info.price;
+                }
+            }
+
+            // Format card number input with spaces
+            const cardNumberInput = document.getElementById('card-number');
+            cardNumberInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\s/g, '');
+                let formattedValue = value.match(/.{1,4}/g);
+                e.target.value = formattedValue ? formattedValue.join(' ') : value;
+            });
+
+            // Format expiry date input
+            const expiryInput = document.getElementById('expiry-date');
+            expiryInput.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.slice(0, 2) + '/' + value.slice(2, 4);
+                }
+                e.target.value = value;
+            });
+
+            // Only allow numbers in CVV
+            const cvvInput = document.getElementById('cvv');
+            cvvInput.addEventListener('input', function(e) {
+                e.target.value = e.target.value.replace(/\D/g, '');
+            });
+        });
+    </script>
+</body>
+</html>
